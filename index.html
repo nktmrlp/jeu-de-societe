@@ -2,106 +2,52 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BOARDVERSE ULTIMATE</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOARDLY - Jeux de société</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="navbar">
-    <a class="logo" href="#">BOARD<span>VERSE</span></a>
-    <nav>
-      <a href="#catalogue">Catalogue</a>
-      <a href="#about">À propos</a>
-    </nav>
-    <button id="themeBtn" class="theme-btn">☀️</button>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">L'ENCYCLOPÉDIE DU JEU</span>
-        <h1>ENTRE DANS<br>LE <span>BOARDVERSE.</span></h1>
-        <p>Découvre les meilleurs jeux de société, leurs règles et leurs univers.</p>
-        <a class="main-btn" href="#catalogue">Explorer les jeux ↓</a>
-      </div>
-      <div class="hero-decoration">🎲</div>
-    </section>
+<header>
+  <h2>BOARD<span>LY</span></h2>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#catalogue">Catalogue</a>
+    <a href="#apropos">À propos</a>
+  </nav>
+</header>
 
-    <section class="stats">
-      <div><strong id="totalGames">0</strong><span>JEUX</span></div>
-      <div><strong id="totalCategories">0</strong><span>CATÉGORIES</span></div>
-      <div><strong id="totalFavorites">0</strong><span>FAVORIS</span></div>
-    </section>
+<section class="hero" id="accueil">
+  <p>BIENVENUE SUR BOARDLY</p>
+  <h1>Découvre ton<br><span>prochain jeu.</span></h1>
+  <p>Explore des centaines de jeux de société et découvre leurs univers.</p>
+  <a href="#catalogue" class="btn">Explorer les jeux →</a>
+</section>
 
-    <section class="catalogue" id="catalogue">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">BIBLIOTHÈQUE</span>
-          <h2>Explorer les jeux</h2>
-        </div>
-        <button id="addBtn" class="outline-btn">＋ Ajouter un jeu</button>
-      </div>
+<main id="catalogue">
+  <h2>Catalogue des jeux</h2>
+  <input id="search" placeholder="🔎 Rechercher un jeu...">
 
-      <input id="searchInput" type="search" placeholder="🔎 Rechercher un jeu...">
-
-      <div class="filters" id="filters">
-        <button class="filter active" data-category="Tous">Tous</button>
-        <button class="filter" data-category="Stratégie">Stratégie</button>
-        <button class="filter" data-category="Famille">Famille</button>
-        <button class="filter" data-category="Cartes">Cartes</button>
-        <button class="filter" data-category="Ambiance">Ambiance</button>
-        <button class="filter" data-category="Réflexion">Réflexion</button>
-        <button class="filter" data-category="Favoris">♥ Favoris</button>
-      </div>
-
-      <div id="gameGrid" class="game-grid"></div>
-      <p id="emptyMessage" class="empty" hidden>Aucun jeu trouvé.</p>
-    </section>
-
-    <section class="about" id="about">
-      <span class="eyebrow">BOARDVERSE ULTIMATE</span>
-      <h2>Le jeu commence ici.</h2>
-      <p>Un catalogue pour découvrir, comparer et comprendre les jeux de société.</p>
-    </section>
-  </main>
-
-  <div class="modal" id="detailModal">
-    <div class="modal-content">
-      <button class="close" data-close="detailModal">✕</button>
-      <span id="detailCategory" class="eyebrow"></span>
-      <h2 id="detailTitle"></h2>
-      <p id="detailDescription"></p>
-      <div class="details-info" id="detailInfo"></div>
-      <h3>Comment jouer ?</h3>
-      <p id="detailRules"></p>
-    </div>
+  <div class="filters">
+    <button onclick="filterGames('Tous')">Tous</button>
+    <button onclick="filterGames('Stratégie')">Stratégie</button>
+    <button onclick="filterGames('Ambiance')">Ambiance</button>
+    <button onclick="filterGames('Famille')">Famille</button>
+    <button onclick="filterGames('Coopératif')">Coopératif</button>
   </div>
 
-  <div class="modal" id="addModal">
-    <div class="modal-content">
-      <button class="close" data-close="addModal">✕</button>
-      <h2>Ajouter un jeu</h2>
-      <form id="addForm">
-        <input id="newName" placeholder="Nom du jeu" required>
-        <select id="newCategory">
-          <option>Stratégie</option>
-          <option>Famille</option>
-          <option>Cartes</option>
-          <option>Ambiance</option>
-          <option>Réflexion</option>
-        </select>
-        <input id="newPlayers" placeholder="Joueurs" required>
-        <input id="newDuration" placeholder="Durée" required>
-        <input id="newAge" placeholder="Âge minimum" required>
-        <textarea id="newDescription" placeholder="Description" required></textarea>
-        <textarea id="newRules" placeholder="Règles du jeu" required></textarea>
-        <button class="main-btn" type="submit">Enregistrer le jeu</button>
-      </form>
-    </div>
-  </div>
+  <p id="count"></p>
+  <div id="games" class="grid"></div>
+</main>
 
-  <footer>© 2026 BOARDVERSE ULTIMATE</footer>
-  <script src="script.js"></script>
+<section id="apropos" class="about">
+  <h2>À propos de BOARDLY</h2>
+  <p>Un catalogue pour découvrir, comparer et choisir des jeux de société.</p>
+</section>
+
+<footer>© 2026 BOARDLY - Tous droits réservés</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
